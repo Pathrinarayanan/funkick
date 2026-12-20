@@ -31,4 +31,3 @@ jobs:
         with:
           files: |
             app/build/outputs/apk/debug/*.apk
-            docs/funkick-demo.mp4

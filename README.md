@@ -10,7 +10,7 @@ This is an MVP running on **mock data**: there is no backend, and no real people
 
 <p align="center">
 <img src="docs/preview.gif" width="300" alt="Joining a plan: the ticket is stamped and you drop into the crew"><br>
-<a href="docs/funkick-demo.mp4">Watch the full demo (33 s)</a>
+<a href="https://github.com/Pathrinarayanan/funkick/releases/download/v1.0.0/funkick-demo.mp4">Watch the full demo (33 s)</a> · <a href="https://github.com/Pathrinarayanan/funkick/releases/latest">Download the APK</a>
 </p>
 
 <table>
