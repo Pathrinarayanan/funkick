@@ -45,7 +45,30 @@ This is an MVP running on **mock data**: there is no backend, and no real people
 
 Kotlin, Jetpack Compose, Material 3, Navigation Compose, Hilt, Coroutines/Flow, DataStore, Coil. The logo, map and fallback cover art are drawn in code.
 
-`core/domain` holds the business rules as pure Kotlin with unit tests. The UI talks to a `FunKickRepository` interface, so a real backend can replace the mock through one Hilt binding.
+## Architecture
+
+```mermaid
+flowchart LR
+    UI["feature/*<br/>Compose screens"] --> VM["ViewModels<br/>StateFlow"]
+    VM --> Repo["FunKickRepository<br/>(interface)"]
+    Repo -. Hilt binding .-> Mock["Mock repository<br/>seed data + simulated crew"]
+    Mock --> Rules["core/domain<br/>PlanRules · Discovery<br/>pure Kotlin"]
+    VM --> Store["SettingsStore (DataStore)<br/>session · profile · settings"]
+```
+
+| Layer | Where | What it owns |
+|---|---|---|
+| UI | `feature/*`, `core/ui`, `core/designsystem` | Screens, shared components, theme and motion. No business logic. |
+| State | `*ViewModel` | Turns repository flows into screen state, handles user intents |
+| Data | `core/data` | `FunKickRepository` interface, the in-memory mock, DataStore settings, Hilt `DataModule` |
+| Domain | `core/domain` | Plan rules as pure functions over immutable `AppData`: join, request, waitlist promotion, check-in window, reliability score, age gate, discovery filters and search |
+
+**Key decisions**
+- **Rules are pure functions** (`PlanRules.join(data, planId, now)` returns new `AppData`). They're deterministic, take time as a parameter, and are covered by JVM unit tests with no Android or mocking framework.
+- **The repository is an interface.** Swapping the mock for a real backend is one Hilt binding. The UI and rules don't change.
+- **Product rules are enforced in code, not just the UI:** at least 3 people per plan, chat only inside a plan, the host can't leave their own plan, and a full plan auto-promotes the waitlist.
+
+**Next, if this became a real product:** a Ktor/Firebase backend behind `FunKickRepository`, WebSockets for crew chat, real location check-in, and push notifications.
 
 ## Run it
 
@@ -62,3 +85,7 @@ Real backend and authentication, identity verification (badges are sample data),
 Venue and category photos come from Wikimedia Commons; authors and licences are listed in [docs/PHOTO_CREDITS.md](docs/PHOTO_CREDITS.md) and in Settings → Photo credits. They illustrate the sample plans and may not show the exact venue.
 
 Inter is used under the SIL Open Font License. Satoshi is used under the Fontshare Free Font License.
+
+## License
+
+[MIT](LICENSE) © Pathri Narayanan
