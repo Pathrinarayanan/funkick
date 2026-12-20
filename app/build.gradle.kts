@@ -13,7 +13,7 @@ val hasSatoshi = listOf("medium", "bold", "black").all { file("src/main/res/font
 android {
     sourceSets {
         getByName("main") {
-            java.srcDir(if (hasSatoshi) "src/font-satoshi/java" else "src/font-fallback/java")
+            kotlin.srcDir(if (hasSatoshi) "src/font-satoshi/kotlin" else "src/font-fallback/kotlin")
         }
     }
     namespace = "com.funkick.app"
