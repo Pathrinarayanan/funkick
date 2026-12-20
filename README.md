@@ -6,15 +6,23 @@ A group-first weekend companion app for Android, designed for Chennai. Discover 
 
 This is an MVP running on **mock data**: there is no backend, and no real people, payments or messages.
 
-| This weekend | Your crew pass | You're in |
-|---|---|---|
-| ![Discover](docs/screenshots/discover.png) | ![Plan details](docs/screenshots/plan-details.png) | ![Join moment](docs/screenshots/join-moment.png) |
+<p align="center">
+<img src="docs/preview.gif" width="300" alt="Joining a plan: the ticket is stamped and you drop into the crew"><br>
+<a href="docs/funkick-demo.mp4">Watch the full demo (33 s)</a>
+</p>
 
-| Crew chat | Kick off |
-|---|---|
-| ![Chat](docs/screenshots/crew-chat.png) | ![Kick off](docs/screenshots/kick-off.png) |
-
-Demo video: [docs/funkick-demo.mp4](docs/funkick-demo.mp4)
+<table>
+<tr>
+<td align="center" width="33%"><img src="docs/screenshots/discover.png" width="240" alt="This weekend"><br><sub><b>This weekend</b></sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/plan-details.png" width="240" alt="Your crew pass"><br><sub><b>Your crew pass</b></sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/join-moment.png" width="240" alt="You're in"><br><sub><b>You're in</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><img src="docs/screenshots/crew-chat.png" width="240" alt="Crew chat"><br><sub><b>Crew chat</b></sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/kick-off.png" width="240" alt="Kick off a plan"><br><sub><b>Kick off a plan</b></sub></td>
+<td></td>
+</tr>
+</table>
 
 ## What's inside
 
