@@ -1,5 +1,7 @@
 # FunKick
 
+[![Android CI](https://github.com/Pathrinarayanan/funkick/actions/workflows/android.yml/badge.svg)](https://github.com/Pathrinarayanan/funkick/actions/workflows/android.yml)
+
 **Find people. Make plans. Go places.**
 
 A group-first weekend companion app for Android, designed for Chennai. Discover small group plans, join or host them, chat with the crew, check in on the day and rate each other afterwards.
@@ -47,8 +49,8 @@ Kotlin, Jetpack Compose, Material 3, Navigation Compose, Hilt, Coroutines/Flow, 
 
 ## Run it
 
-1. Download **Satoshi** from [Fontshare](https://www.fontshare.com/fonts/satoshi) and copy `Satoshi-Medium.otf`, `Satoshi-Bold.otf` and `Satoshi-Black.otf` into `app/src/main/res/font/`, renamed to `satoshi_medium.otf`, `satoshi_bold.otf` and `satoshi_black.otf`.
-2. Open in Android Studio (JDK 17+, compile SDK 36, Android 8.0+ device).
+1. Open in Android Studio (JDK 21, compile SDK 36, Android 8.0+ device). It builds as-is, using Inter for headings.
+2. Optional, for the intended display font: download **Satoshi** from [Fontshare](https://www.fontshare.com/fonts/satoshi) and copy `Satoshi-Medium.otf`, `Satoshi-Bold.otf` and `Satoshi-Black.otf` into `app/src/main/res/font/`, renamed to `satoshi_medium.otf`, `satoshi_bold.otf` and `satoshi_black.otf`. The build picks it up automatically.
 3. `./gradlew :app:assembleDebug :app:testDebugUnitTest`
 
 **Demo tips:** tap the version number in Settings seven times for the developer menu (slow or failing network, reset data). Plans and chats live in memory and reset when the app process restarts; sign-in, profile and settings are saved.

@@ -77,11 +77,11 @@ val Category.tone: Color
         Category.EXPLORE -> Color(0xFFA8502F)
     }
 
-val Satoshi = FontFamily(
-    Font(R.font.satoshi_medium, FontWeight.Medium),
-    Font(R.font.satoshi_bold, FontWeight.Bold),
-    Font(R.font.satoshi_black, FontWeight.Black),
-)
+/**
+ * Display face. Defined per build in `src/font-satoshi` (when the Satoshi files are present)
+ * or `src/font-fallback` (Inter), so a fresh clone builds without the non-redistributable font.
+ */
+val Satoshi: FontFamily get() = DisplayFontFamily
 
 @OptIn(ExperimentalTextApi::class)
 private fun inter(weight: FontWeight) =

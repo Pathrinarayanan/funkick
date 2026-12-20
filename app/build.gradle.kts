@@ -6,7 +6,16 @@ plugins {
     alias(libs.plugins.hilt)
 }
 
+// Satoshi can't be redistributed (Fontshare FFL), so it's gitignored. Use it when present,
+// otherwise fall back to the bundled Inter so a fresh clone (and CI) still builds.
+val hasSatoshi = listOf("medium", "bold", "black").all { file("src/main/res/font/satoshi_$it.otf").exists() }
+
 android {
+    sourceSets {
+        getByName("main") {
+            java.srcDir(if (hasSatoshi) "src/font-satoshi/java" else "src/font-fallback/java")
+        }
+    }
     namespace = "com.funkick.app"
     compileSdk = 36
     defaultConfig {
