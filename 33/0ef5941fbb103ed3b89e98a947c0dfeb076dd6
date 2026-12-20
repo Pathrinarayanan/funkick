@@ -1,0 +1,21 @@
+docs/PHOTO_CREDITS.md
+  s_cc9d4a24be6f81::t_1dad0320283f7b 1-23
+README.md
+  s_cc9d4a24be6f81::t_a935da9fee72a7 9-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "330ef5941fbb103ed3b89e98a947c0dfeb076dd6",
+  "prompts": {},
+  "sessions": {
+    "s_cc9d4a24be6f81": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b604c39a-9c6e-43b3-94f4-700ddf84ff11",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Pathri N <pathrinarayananmdu@gmail.com>"
+    }
+  }
+}
